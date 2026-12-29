@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#35131f" />
+  <meta name="description" content="A little birthday universe dedicated to Kim Taehyung, V." />
+  <title>A Little Universe for V | Birthday Special</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- All media files are in the repository root, so use root-relative filenames. -->
+  <audio id="backgroundMusic" src="background-song.mp3" loop preload="auto"></audio>
+
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="V birthday home">
+      <span class="brand-mark">V</span><span>THE V EXPERIENCE</span>
+    </a>
+    <button class="music-toggle" id="musicToggle" type="button" aria-label="Toggle background music">
+      ♫ <span id="musicLabel">Music off</span>
+    </button>
+  </header>
+
+  <main>
+    <section class="screen active" id="welcome">
+      <div class="welcome-card">
+        <p class="eyebrow">A LITTLE SURPRISE, MADE WITH LOVE</p>
+        <div class="seal">V</div>
+        <h1>Some days deserve<br><em>their own universe.</em></h1>
+        <p class="intro">And today, that universe belongs to someone unforgettable.</p>
+        <p class="tiny-note">A birthday journey for Kim Taehyung · from one ARMY heart to another</p>
+        <button class="primary-btn" id="beginBtn" type="button">Open your surprise <span>↗</span></button>
+      </div>
+      <div class="welcome-foot">SCROLLS OF MEMORIES · LITTLE CHALLENGES · BIG LOVE</div>
+    </section>
+
+    <section class="screen" id="home">
+      <div class="section-heading">
+        <p class="eyebrow">WELCOME TO THE CELEBRATION</p>
+        <h2>For the love of <em>V.</em></h2>
+        <p class="section-copy">A few little stops on a journey dedicated to your favourite human.</p>
+      </div>
+      <div class="feature-grid">
+        <button class="feature-card" data-go="quiz" type="button"><span class="feature-no">01</span><span class="feature-icon">✧</span><strong>The V Quiz</strong><small>How well do you know your bias?</small><span class="card-arrow">↗</span></button>
+        <button class="feature-card" data-go="gallery" type="button"><span class="feature-no">02</span><span class="feature-icon">▧</span><strong>Little Moments</strong><small>A gallery of Taehyung</small><span class="card-arrow">↗</span></button>
+        <button class="feature-card" data-go="videos" type="button"><span class="feature-no">03</span><span class="feature-icon">▷</span><strong>Moving Memories</strong><small>Watch, smile, repeat</small><span class="card-arrow">↗</span></button>
+        <button class="feature-card" data-go="puzzle" type="button"><span class="feature-no">04</span><span class="feature-icon">▦</span><strong>One Last Little Puzzle</strong><small>Unlock your birthday wish</small><span class="card-arrow">↗</span></button>
+      </div>
+      <p class="bottom-line">Take your time. This little world is yours to explore. <span>♥</span></p>
+    </section>
+
+    <section class="screen" id="quiz">
+      <div class="section-heading compact">
+        <p class="eyebrow">A LITTLE BIAS CHECK</p>
+        <h2>How well do you know <em>V?</em></h2>
+        <p class="section-copy">15 trickier questions about V's favourites, interests, and little facts. Let's see how well you know him!</p>
+      </div>
+      <div class="quiz-panel">
+        <div class="quiz-meta"><span id="questionCount">QUESTION 01 / 15</span><span id="scoreLive">SCORE 0</span></div>
+        <div class="progress-track"><div id="quizProgress"></div></div>
+        <h3 id="questionText"></h3>
+        <div class="answers" id="answers"></div>
+        <p class="quiz-feedback" id="quizFeedback" aria-live="polite"></p>
+        <button class="primary-btn small" id="nextQuestion" type="button" disabled>Next question ↗</button>
+      </div>
+      <button class="text-btn back-home" data-go="home" type="button">← Back to the celebration</button>
+    </section>
+
+    <section class="screen" id="quizResult">
+      <div class="result-card">
+        <p class="eyebrow">YOUR V KNOWLEDGE RESULT</p>
+        <div class="result-star">✦</div>
+        <h2 id="resultTitle">A true V enthusiast!</h2>
+        <p class="result-score" id="resultScore"></p>
+        <p id="resultMessage"></p>
+        <button class="primary-btn" data-go="home" type="button">Back to the celebration ↗</button>
+      </div>
+    </section>
+
+    <section class="screen" id="gallery">
+      <div class="section-heading compact">
+        <p class="eyebrow">A COLLECTION OF LITTLE MOMENTS</p>
+        <h2>The <em>V Archive.</em></h2>
+        <p class="section-copy">A few frames, a thousand feelings.</p>
+      </div>
+      <div class="gallery-grid" id="galleryGrid"></div>
+      <button class="text-btn back-home" data-go="home" type="button">← Back to the celebration</button>
+    </section>
+
+    <section class="screen" id="videos">
+      <div class="section-heading compact">
+        <p class="eyebrow">A MOMENT IN MOTION</p>
+        <h2>Press play, <em>feel everything.</em></h2>
+        <p class="section-copy">The background song pauses while a video is playing.</p>
+      </div>
+      <div class="video-grid" id="videoGrid"></div>
+      <button class="text-btn back-home" data-go="home" type="button">← Back to the celebration</button>
+    </section>
+
+    <section class="screen" id="puzzle">
+      <div class="section-heading compact">
+        <p class="eyebrow">THE FINAL LITTLE CHALLENGE</p>
+        <h2>Piece it all <em>together.</em></h2>
+        <p class="section-copy">Tap two tiles to swap them. Put the picture back together to unlock your wish.</p>
+      </div>
+      <div class="puzzle-wrap">
+        <div class="puzzle-top"><span id="puzzleMoves">MOVES 0</span><span id="puzzleStatus">NOT YET SOLVED</span></div>
+        <div class="puzzle-board" id="puzzleBoard" aria-label="Photo puzzle"></div>
+        <div class="puzzle-actions">
+          <button class="outline-btn" id="shufflePuzzle" type="button">Shuffle again</button>
+          <button class="primary-btn small" id="checkPuzzle" type="button">Check picture</button>
+        </div>
+      </div>
+      <button class="text-btn back-home" data-go="home" type="button">← Back to the celebration</button>
+    </section>
+
+    <section class="screen" id="wish">
+      <div class="wish-card">
+        <p class="eyebrow">A WISH, FINALLY UNLOCKED</p>
+        <div class="wish-sparkle">✧</div>
+        <h2>Happiest Birthday,<br><em>Kim Taehyung.</em></h2>
+        <div class="wish-divider">✦ &nbsp; ✦ &nbsp; ✦</div>
+        <p class="wish-message">To the artist who turns little moments into magic — may this year bring you the same warmth, comfort and happiness that you give to so many hearts. May you keep creating, dreaming, laughing and shining in your own beautiful way. Thank you for being a source of joy and inspiration. The world is brighter with your art in it.</p>
+        <p class="wish-signature">With endless love, from an ARMY heart. <span>♥</span></p>
+        <button class="outline-btn" data-go="home" type="button">Explore the celebration again</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>MADE WITH <span>♥</span> FOR THE ONE AND ONLY V <small>THIS IS AN UNOFFICIAL FAN-MADE BIRTHDAY PROJECT.</small></footer>
+  <script src="script.js"></script>
+</body>
+</html>
